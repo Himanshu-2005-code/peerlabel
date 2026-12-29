@@ -186,6 +186,7 @@ await it("the 30-second tour runs, can be stopped, and has no accessibility prob
   await page.click("#tour");
   for (const words of ["1 of 5", "2 of 5", "3 of 5", "4 of 5", "5 of 5"]) {
     await page.waitForFunction((w) => document.getElementById("tour-text").textContent.startsWith(w), {}, words);
+    await page.evaluate(() => Promise.all(document.getElementById("tour-bar").getAnimations({ subtree: true }).map((a) => a.finished))); // Judge the text after its fade.
     const found = await page.evaluate(() => axe.run("#tour-bar", { runOnly: ["wcag2a", "wcag2aa"] }).then((r) => r.violations.map((v) => v.id)));
     assert.deepEqual(found, []);
     await page.click("#tour-next");
