@@ -1,5 +1,7 @@
 # PeerLabel
 
+**Live site:** https://peerlabel.vercel.app
+
 Know what an AI is told before you trust it. Paste an agent address, a prompt, a skill file, a project rules file or an MCP server setup, and see on one label what it can reach and what works against you.
 
 Made for the Open Agentic Web Challenge.
