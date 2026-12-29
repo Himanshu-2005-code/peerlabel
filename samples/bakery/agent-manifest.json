@@ -1,0 +1,18 @@
+{
+  "brand": "Copper Lane Bakery (sample)",
+  "networks": [
+    {
+      "name": "copper_lane_bakery",
+      "front_man": "bakery_assistant",
+      "hocon": "./copper_lane_bakery.network.json",
+      "description": "Answers questions about bread, opening hours and allergens."
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed"
+  }
+}

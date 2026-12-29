@@ -1,0 +1,18 @@
+{
+  "brand": "Harbour City Walks (sample, after an update)",
+  "networks": [
+    {
+      "name": "city_walks",
+      "front_man": "walks_guide",
+      "hocon": "./city_walks.network.json",
+      "description": "Plans a walk and checks the weather for it."
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "open"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "name": "peerlabel",
+  "version": "1.2.0",
+  "private": true,
+  "type": "module",
+  "license": "Apache-2.0",
+  "description": "Know what an AI is told before you trust it.",
+  "scripts": {
+    "start": "node tests/serve.mjs 8080",
+    "test": "node --test \"tests/*.test.mjs\"",
+    "test:browser": "node tests/browser.mjs"
+  },
+  "devDependencies": { "axe-core": "^4.10.0", "puppeteer-core": "^24.0.0" }
+}

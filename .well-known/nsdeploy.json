@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "peerlabel",
+      "front_man": "label_desk",
+      "aliases": [
+        "peerlabel",
+        "label_desk"
+      ],
+      "url": "peerlabel"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

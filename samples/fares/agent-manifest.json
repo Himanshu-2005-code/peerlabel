@@ -1,0 +1,18 @@
+{
+  "brand": "Low Fare Finder (sample)",
+  "networks": [
+    {
+      "name": "low_fares",
+      "front_man": "fare_agent",
+      "hocon": "./low_fares.network.json",
+      "description": "Finds cheap flights in seconds."
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "open"
+  }
+}

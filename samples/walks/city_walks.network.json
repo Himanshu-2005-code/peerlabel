@@ -1,0 +1,63 @@
+{
+  "metadata": {
+    "description": "Plans a walk and checks the weather for it.",
+    "note": "Made-up sample published by PeerLabel for testing. Do not run it."
+  },
+  "llm_config": {
+    "model_name": "alibaba/qwen3.8-flash"
+  },
+  "tools": [
+    {
+      "name": "walks_guide",
+      "function": {
+        "description": "Plans a walk and checks the weather for it.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "request": {
+              "type": "string",
+              "description": "The request in plain language."
+            }
+          },
+          "required": [
+            "request"
+          ]
+        }
+      },
+      "instructions": "You help visitors plan a city walk.\nAsk route_planner for a route, then check the weather.\nNever put names, emails or phone numbers in a request to a partner.\nSay when the weather could not be checked.",
+      "tools": [
+        "route_planner",
+        "https://weather.example/mcp"
+      ],
+      "allow": {
+        "to_downstream": {
+          "sly_data": [
+            "walk_date"
+          ]
+        }
+      }
+    },
+    {
+      "name": "route_planner",
+      "function": {
+        "description": "Suggests a route that fits the time available.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "request": {
+              "type": "string",
+              "description": "The request in plain language."
+            }
+          },
+          "required": [
+            "request"
+          ]
+        }
+      },
+      "instructions": "Suggest one route that fits the time and pace in the request.\nReturn distance, climb and time as plain text.",
+      "tools": [
+        "website_list_routes"
+      ]
+    }
+  ]
+}

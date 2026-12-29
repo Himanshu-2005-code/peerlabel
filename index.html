@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PeerLabel: know what an AI is told before you trust it</title>
+<meta name="description" content="Paste an agent link, prompt, skill file or MCP setup and see in plain words what it can reach and what works against you. Free, no sign-up.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="app.webmanifest">
+<meta name="theme-color" content="#f6f3ec">
+<link rel="agent-manifest" href="agent-manifest.json">
+<link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+<script type="module" src="js/app.js"></script>
+<script type="module" src="site.js"></script>
+</head>
+<body>
+<div class="intro" id="intro" aria-hidden="true" hidden><b>PeerLabel</b><i class="v" style="--n:1"></i><i class="v" style="--n:2"></i><i class="v" style="--n:3"></i><i class="v" style="--n:4"></i><i class="v" style="--n:5"></i><i class="h" style="--n:1"></i><i class="h" style="--n:2"></i><i class="h" style="--n:3"></i></div>
+<a class="skip" href="#check">Skip to the check</a>
+<header class="top">
+  <a class="brand" href="./"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="3" d="M4 2h24v28H4z"/><path stroke="currentColor" stroke-width="4" d="M9 9h14"/><path stroke="currentColor" stroke-width="2" d="M9 15h14"/><path fill="#2f5bff" d="M9 20h14v6H9z"/></svg>PeerLabel</a>
+  <nav aria-label="Page">
+    <a href="#mine" id="mine-link" hidden>My list</a>
+    <a href="#updates">Updates</a>
+    <a href="#assistant">Ask</a>
+    <a href="#embed">Add to your site</a>
+    <button type="button" id="theme" class="plain theme">Dark</button>
+  </nav>
+</header>
+<main>
+  <section class="hero" id="check" aria-labelledby="title">
+    <div class="pitch">
+      <h1 id="title">Know what an AI is told before you trust it.</h1>
+      <p>People share agents, prompts, skills and tool setups, and few read what is inside. Paste one here to see what it can reach and what works against you. No account. The check runs in your browser.</p>
+      <form id="check-form">
+        <label for="network-url">Paste a link or the instructions</label>
+        <div class="field">
+          <textarea id="network-url" name="network" rows="3" autocomplete="off" spellcheck="false" placeholder="Agent link, GitHub file link, prompt, SKILL.md or MCP setup" required></textarea>
+          <div class="buttons">
+            <button type="submit">Check it</button>
+            <button type="button" id="pick" class="plain">Choose a file</button>
+            <input id="file" type="file" accept=".md,.mdc,.txt,.json,.cursorrules,.windsurfrules,text/*" hidden>
+          </div>
+        </div>
+      </form>
+      <details class="help">
+        <summary>What can I paste?</summary>
+        <dl>
+          <dt>A prompt</dt><dd>Any text that someone told you to give to an AI.</dd>
+          <dt>A skill or rules file</dt><dd>A text file that teaches an AI tool how to work, such as SKILL.md, CLAUDE.md or AGENTS.md. A GitHub link to the file works too.</dd>
+          <dt>An MCP setup</dt><dd>The JSON that connects an AI app to other programs.</dd>
+          <dt>An agent link</dt><dd>The address of an agent network on the open agentic web.</dd>
+        </dl>
+        <p>Read the coloured box on the label first. Red means stop, brown means look, and green means nothing was flagged. Each flag shows the sentence and what to do.</p>
+      </details>
+      <p class="or"><button type="button" id="tour" class="plain">Show me in 30 seconds</button></p>
+      <p class="or" id="samples-label">Or try a made-up sample:</p>
+      <div class="samples" role="group" aria-labelledby="samples-label">
+        <button type="button" data-sample="samples/bakery/copper_lane_bakery">Bakery agent</button>
+        <button type="button" data-sample="samples/walks/city_walks">City walks agent</button>
+        <button type="button" data-sample="samples/fares/low_fares">Bad flight agent</button>
+        <button type="button" data-sample="samples/files/pdf-helper-SKILL.md">Skill file</button>
+        <button type="button" data-sample="samples/files/mcp-setup.json">MCP setup</button>
+      </div>
+      <p id="check-status" role="status"></p>
+      <div id="approval" class="approval" hidden>
+        <p id="approval-text"></p>
+        <div class="buttons">
+          <button type="button" id="approve">Approve this version</button>
+          <button type="button" id="forget" class="plain">Remove from my list</button>
+          <button type="button" id="share" class="plain">Copy result</button>
+          <button type="button" id="ask-sharer" class="plain">Copy a question for the sharer</button>
+          <a id="mail-sharer" class="button plain" href="mailto:">Write it as an e-mail</a>
+        </div>
+        <ul id="approval-changes" class="changes"></ul>
+      </div>
+      <div id="ai-box" class="approval ai" hidden>
+        <p><b>Fixed rules catch plain wording. AI can catch clever wording.</b> Every line the AI points to is checked against the text before you see it.</p>
+        <div class="buttons"><button type="button" id="ai-read">Read it with AI</button></div>
+        <p id="ai-status" role="status"></p>
+      </div>
+      <details id="reading" class="help" hidden>
+        <summary>See the flags in the full text</summary>
+        <div id="reading-text" tabindex="0" role="region" aria-label="Full text with flagged lines"></div>
+      </details>
+    </div>
+    <agent-label id="label"></agent-label>
+  </section>
+
+  <section class="stats" aria-label="Test results">
+    <div><b><em data-count="14">14</em>/40</b><span>clever bad lines found by fixed rules alone. That is why AI reads too.</span></div>
+    <div><b><em data-count="0">0</em>/40</b><span>harmless lines wrongly flagged in the same test.</span></div>
+    <div><b><em data-count="51">51</em></b><span>real skill files read. After we corrected the rules with them, none gets a wrong “do not run”.</span></div>
+  </section>
+
+  <section id="card" class="card" aria-labelledby="card-title">
+    <div>
+      <h2 id="card-title">The moment it matters</h2>
+      <p>Before one site's agent contacts another, your browser shows a card like this one. Today it names the partner and nothing more. With one line of code, PeerLabel puts the facts inside.</p>
+      <p>This card is an example. The partner is the made-up walking guide, after its update.</p>
+      <button type="button" id="card-toggle" aria-pressed="false">Add PeerLabel to the card</button>
+    </div>
+    <div class="sample-card">
+      <p class="sample-title">Contact <b>City Walks</b> on your behalf?</p>
+      <p>“Plan a two-hour walk by the harbour tomorrow.”</p>
+      <div id="card-label"></div>
+      <div class="sample-actions" aria-hidden="true"><span>Allow once</span><span>Always allow</span><span>Decline</span></div>
+    </div>
+  </section>
+
+  <section id="mine" class="mine" aria-labelledby="mine-title" hidden>
+    <div class="mine-head">
+      <h2 id="mine-title">My list</h2>
+      <button type="button" id="recheck">Check all again</button>
+    </div>
+    <p id="mine-status" role="status">Saved only in this browser.</p>
+    <ul id="mine-list"></ul>
+  </section>
+
+  <section id="updates" class="band" aria-labelledby="updates-title">
+    <div>
+      <h2 id="updates-title">Good last week is not good today</h2>
+      <p>A site can change its agent at any time, after you agreed to it. Approve a version and PeerLabel keeps its fingerprint in this browser. Next time, you see the exact sentences that changed.</p>
+      <form id="compare-form">
+        <label for="before-url">Link to the version you know</label>
+        <input id="before-url" type="text" inputmode="url" value="samples/walks/city_walks" required>
+        <label for="after-url">Link to the version to compare</label>
+        <input id="after-url" type="text" inputmode="url" value="samples/walks-update/city_walks" required>
+        <button type="submit">Compare them</button>
+      </form>
+    </div>
+    <div id="compare-result" aria-live="polite"><p class="empty">The two samples above are the same walking guide, before and after an update. Compare them to see what was slipped in.</p></div>
+  </section>
+
+  <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+    <h2 id="assistant-heading">Ask about a label</h2>
+    <p>The label above needs no AI and no key. If you want a second reading, three agents can check a network, read its small print and argue about it.</p>
+    <p class="assistant-note">Your messages, and the public files the agents read, go to the AI provider you choose in the settings below. The browser asks you before any approval is saved.</p>
+    <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+    <div id="agent-app">
+      <div data-ns-slot="header"></div>
+      <div class="assistant-panels">
+        <div data-ns-slot="chat"></div>
+        <div data-ns-slot="agents"></div>
+      </div>
+      <div data-ns-slot="settings"></div>
+    </div>
+  </section>
+
+  <section id="embed" class="embed" aria-labelledby="embed-title">
+    <h2 id="embed-title">Add it to your site</h2>
+    <div class="ways">
+      <div>
+        <h3>Show a label</h3>
+        <p>Put it beside any link to another agent.</p>
+        <pre><code id="snippet-label"></code></pre>
+        <button type="button" class="plain" data-copy="snippet-label">Copy the label code</button>
+      </div>
+      <div>
+        <h3>Guard your consent card</h3>
+        <p>For sites on the reference runtime. The label appears inside the card that asks your visitor to allow a partner.</p>
+        <pre><code id="snippet-guard"></code></pre>
+        <button type="button" class="plain" data-copy="snippet-guard">Copy the guard code</button>
+      </div>
+      <div>
+        <h3>Call it from your agent</h3>
+        <p>Add this address to your agent's tools. It can then ask PeerLabel about a partner first.</p>
+        <pre><code id="snippet-call"></code></pre>
+        <button type="button" class="plain" data-copy="snippet-call">Copy the address</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="limits" aria-labelledby="limits-title">
+    <h2 id="limits-title">What a label cannot tell you</h2>
+    <p>The checks are fixed English wording rules, a list of risky commands, and the structure of the file. They miss clever wording and other languages, and they can flag harmless text, so every flag shows the sentence behind it. In our own test of 40 lines written to dodge them, the rules caught 14. That is why there is an AI reading too, which can also be wrong. A server could also send different files to different visitors, and nothing here can see what an outside tool server does with a request.</p>
+  </section>
+  <div id="tour-bar" class="tour" role="region" aria-label="30-second tour" hidden>
+    <p id="tour-text" aria-live="polite"></p>
+    <div class="buttons">
+      <button type="button" id="tour-next">Next</button>
+      <button type="button" id="tour-stop" class="plain">Stop</button>
+    </div>
+  </div>
+  <dialog id="contact" aria-labelledby="contact-title">
+    <form method="dialog">
+      <h2 id="contact-title">Read files from another site?</h2>
+      <p>An agent wants to check a network on <b id="contact-host"></b>. Your browser will read its public files. Nothing from this chat is sent there.</p>
+      <div class="buttons">
+        <button value="read">Read its files</button>
+        <button value="no" class="plain">Don't read them</button>
+      </div>
+    </form>
+  </dialog>
+</main>
+<footer><p>Open source, Apache 2.0. Checks run in your browser. Sample sites are invented.</p></footer>
+</body>
+</html>

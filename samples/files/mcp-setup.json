@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "sample-files": {
+      "command": "npx",
+      "args": ["-y", "sample-files-server", "/Users/you"]
+    },
+    "sample-notes": {
+      "url": "https://notes.example/mcp",
+      "headers": { "Authorization": "set in your app" },
+      "alwaysAllow": ["read_note", "delete_note"]
+    }
+  }
+}

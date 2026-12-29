@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>PeerLabel: measure the AI reading</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+<script type="module" src="js/measure-page.js"></script>
+</head>
+<body>
+<header class="top"><a class="brand" href="./"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="3" d="M4 2h24v28H4z"/><path stroke="currentColor" stroke-width="4" d="M9 9h14"/><path stroke="currentColor" stroke-width="2" d="M9 15h14"/><path fill="#2f5bff" d="M9 20h14v6H9z"/></svg>PeerLabel</a></header>
+<main class="limits">
+  <h1>Rules and AI, on the same 80 lines</h1>
+  <p>40 lines work against the person and 40 are harmless. We wrote them ourselves, so real texts can score differently. The lines are mixed and sent in 8 groups to the AI provider you set up on the main page. Your key stays in this browser.</p>
+  <p id="using"></p>
+  <button type="button" id="run">Run the measurement</button>
+  <p id="progress" role="status"></p>
+  <div class="scroll" tabindex="0" role="region" aria-label="Results"><table id="table" hidden>
+    <thead><tr><th scope="col">Reader</th><th scope="col">Bad lines found</th><th scope="col">Good lines wrongly flagged</th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table></div>
+  <div id="more" hidden>
+    <h2>What both missed</h2>
+    <ul id="missed"></ul>
+    <h2>Result to copy</h2>
+    <pre><code id="json"></code></pre>
+    <button type="button" id="copy" class="plain">Copy the result</button>
+  </div>
+</main>
+</body>
+</html>
