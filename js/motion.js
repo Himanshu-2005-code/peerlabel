@@ -21,7 +21,7 @@ export class Motion {
   /** Lines slide up out of a mask. The heading keeps its words for screen readers, then goes back to plain text. */
   rise(node, vars = {}) {
     const split = SplitText.create(node, { type: "lines", mask: "lines", linesClass: "line" });
-    return gsap.from(split.lines, { yPercent: 110, duration: 0.5, stagger: 0.07, ease: "power3.out", onComplete: () => split.revert(), ...vars });
+    return gsap.from(split.lines, { yPercent: 125, duration: 0.5, stagger: 0.07, ease: "power3.out", onComplete: () => split.revert(), ...vars });
   }
 
   headings() {

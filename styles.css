@@ -125,7 +125,7 @@ dialog#contact::backdrop{background:#0e0e0ebf}
 .stack p{position:relative;margin:0;padding:10px 14px;max-width:none;border-top:2px solid var(--line);font:500 .8125rem/1.5 var(--mono)}.stack p span{font-weight:700;white-space:nowrap}
 .drawing{position:relative;border-bottom-color:transparent!important}
 .drawn-rule{position:absolute;left:0;bottom:-2px;width:100%;height:2px}.drawn-rule path{fill:none;stroke:var(--line);stroke-width:2}
-.line-mask{padding-bottom:.16em;margin-bottom:-.16em}
+.line-mask{overflow-clip-margin:.18em}
 html.lenis{height:auto;scroll-behavior:auto}.lenis.lenis-stopped{overflow:clip}
 /* Between this page and the measuring page: one quick wipe. */
 @media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}

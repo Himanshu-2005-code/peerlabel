@@ -205,7 +205,10 @@ for (const width of [1280, 390]) {
     await page.reload({ waitUntil: "networkidle2" });
     assert.equal(await page.evaluate(() => getComputedStyle(document.body).backgroundColor), "rgb(14, 14, 14)");
     await page.click('[data-sample*="SKILL"]'); await status(page, "SKILL");
-    await page.click("#reading summary"); await page.click("#approve"); await page.click("#card-toggle"); await page.click("#compare-form button");
+    await page.click("#reading summary"); await page.click("#approve"); await page.click("#card-toggle");
+    // The label opens above the next button on a phone, so let it land first.
+    await page.waitForFunction(() => document.querySelector("#card-label agent-label")?.shadowRoot.querySelector(".label"));
+    await page.click("#compare-form button");
     await page.waitForSelector("#compare-result .changes li");
     await new Promise((r) => setTimeout(r, 600));
     await page.evaluate(axe);
