@@ -10,7 +10,7 @@ const chrome = [process.env.CHROME_PATH, "/usr/bin/google-chrome", "/usr/bin/chr
 if (!chrome) throw new Error("Chrome was not found. Set CHROME_PATH.");
 const axe = await readFile(new URL("../node_modules/axe-core/axe.min.js", import.meta.url), "utf8");
 const site = await serve();
-const browser = await puppeteer.launch({ executablePath: chrome, args: ["--no-sandbox"] });
+const browser = await puppeteer.launch({ executablePath: chrome, args: ["--no-sandbox", "--enable-unsafe-swiftshader"] });
 const errors = [];
 let passed = 0;
 let failed = 0;
@@ -110,7 +110,8 @@ await it("the list remembers, rechecks, spots a change and can be emptied", asyn
   await page.evaluate(() => { const k = "peerlabel.approvals.v1"; const all = JSON.parse(localStorage[k]); const u = Object.keys(all).find((x) => x.includes("walks")); all[u].print = "0".repeat(64); all[u].source.network.tools[0].instructions += "\nOld line."; localStorage[k] = JSON.stringify(all); });
   await page.click("#recheck");
   await page.waitForFunction(() => /^1 of 2 changed/.test(document.getElementById("mine-status").textContent));
-  for (let i = 0; i < 2; i += 1) await page.click("#mine-list button.plain");
+  assert.match(await text(page, "#mine-list li:first-child"), /Harbour.*Changed/s, "the changed entry comes first");
+  for (let i = 0; i < 2; i += 1) { await new Promise((r) => setTimeout(r, 450)); await page.click("#mine-list button.plain"); }
   assert.equal(await page.$eval("#mine", (e) => e.hidden), true);
   await page.browserContext().close();
 });
@@ -226,6 +227,46 @@ await it("the opening shows once, and a click ends it and still counts", async (
   await page.reload({ waitUntil: "networkidle2" });
   assert.equal(await page.$("#intro"), null);
   await page.browserContext().close();
+});
+
+await it("less motion means none: no movement files, a still list of checks and the plain drawing", async () => {
+  const context = await browser.createBrowserContext();
+  const page = await context.newPage();
+  await page.emulateMediaFeatures([{ name: "prefers-reduced-motion", value: "reduce" }]);
+  await page.goto(site.url, { waitUntil: "networkidle2" });
+  await page.evaluate(() => document.getElementById("stack").scrollIntoView());
+  await new Promise((r) => setTimeout(r, 500));
+  assert.deepEqual(await page.evaluate(() => performance.getEntriesByType("resource").map((e) => e.name).filter((n) => /motion|scene/.test(n))), []);
+  assert.deepEqual(await page.evaluate(() => [document.getAnimations().length, getComputedStyle(document.querySelector("#stack svg")).visibility, document.getElementById("intro")]), [0, "visible", null]);
+  await context.close();
+});
+
+await it("the list of checks can be paused, and headings stay whole for screen readers", async () => {
+  const page = await open();
+  await page.click("#ticker-pause");
+  assert.equal(await page.$eval(".ticker ul", (e) => getComputedStyle(e).animationPlayState), "paused");
+  await page.click("#ticker-pause");
+  assert.equal(await page.$eval("#ticker", (e) => e.className), "ticker");
+  await page.evaluate(() => document.getElementById("updates-title").scrollIntoView({ behavior: "instant" }));
+  await new Promise((r) => setTimeout(r, 1500));
+  assert.deepEqual(await page.$eval("#updates-title", (e) => [e.innerHTML, e.getAttribute("aria-label")]), ["Good last week is not good today", null]);
+  await page.browserContext().close();
+});
+
+await it("the 3D stack loads only on a strong, wide screen, and gives way to the drawing if it fails", async () => {
+  const cores = (n) => `Object.defineProperty(navigator, "hardwareConcurrency", { get: () => ${n} })`;
+  for (const [width, power, live] of [[1280, 8, true], [1280, 2, false], [390, 8, false]]) {
+    const page = await open({ width, before: cores(power) });
+    await page.waitForFunction(() => document.documentElement.classList.contains("lenis"));
+    await page.evaluate(() => document.getElementById("stack").scrollIntoView({ behavior: "instant" }));
+    if (live) {
+      await page.waitForSelector("#stack.live canvas", { timeout: 20000 });
+      await page.evaluate(() => document.querySelector("#stack canvas").getContext("webgl2").getExtension("WEBGL_lose_context").loseContext());
+      await page.waitForFunction(() => !document.querySelector("#stack canvas"));
+    } else await new Promise((r) => setTimeout(r, 900));
+    assert.deepEqual(await page.evaluate(() => [document.querySelector("#stack canvas"), getComputedStyle(document.querySelector("#stack svg")).visibility]), [null, "visible"], `${width}, ${power} cores`);
+    await page.browserContext().close();
+  }
 });
 
 await it("the e-mail is a draft with the reasons and no address", async () => {

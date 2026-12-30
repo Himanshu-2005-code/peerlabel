@@ -45,7 +45,15 @@ class Page {
     document.addEventListener("drop", (event) => { if (event.dataTransfer?.files.length) { event.preventDefault(); this.open(event.dataTransfer.files[0]); } });
     for (const button of document.querySelectorAll("[data-copy]")) button.addEventListener("click", () => this.copy(button));
     this.theme();
+    this.calm = matchMedia("(prefers-reduced-motion: reduce)");
     this.opening();
+    this.ticker();
+    // The page works at once. Movement joins when its file has arrived, and never if the person asked for less.
+    if (!this.calm.matches) import("./motion.js").then(({ Motion }) => {
+      if (this.calm.matches) return;
+      this.motion = new Motion();
+      if ($("intro")) this.motion.first();
+    }).catch(() => { /* a still page is complete */ });
     this.countUp();
     this.snippets();
     const asked = new URLSearchParams(location.search).get("check");
@@ -100,10 +108,25 @@ class Page {
     let seen = location.search !== "" || matchMedia("(prefers-reduced-motion: reduce)").matches;
     try { seen ||= sessionStorage.getItem("peerlabel.opened") === "1"; sessionStorage.setItem("peerlabel.opened", "1"); } catch { /* blocked storage */ }
     if (seen) { intro.remove(); this.started = true; return; }
-    const end = () => { intro.remove(); $("label").removeAttribute("opening"); };
+    const end = (event) => {
+      intro.remove();
+      $("label").removeAttribute("opening");
+      if (event) this.motion?.opening?.progress(1); // A click must land on a page that is not moving.
+    };
+    setTimeout(() => { if ($("intro")) this.motion?.opening?.play(); }, 1850);
     intro.hidden = false;
     for (const type of ["pointerdown", "keydown"]) document.addEventListener(type, end, { once: true, capture: true });
-    setTimeout(end, 2100);
+    setTimeout(() => { if ($("intro")) end(); }, 2100);
+  }
+
+  /** The line of checks can be stopped, and the choice stays with the visit. */
+  ticker() {
+    const button = $("ticker-pause");
+    button.addEventListener("click", () => {
+      const stopped = $("ticker").classList.toggle("stopped");
+      button.textContent = stopped ? "Move" : "Pause";
+      button.setAttribute("aria-label", stopped ? "Move the list of checks" : "Pause the list of checks");
+    });
   }
 
   /** Test results count up the first time they are seen. The real number is in the page already. */
@@ -222,6 +245,8 @@ class Page {
       $("label").hidden = false;
       $("label").toggleAttribute("opening", !this.started);
       $("label").show(checked);
+      if (this.started && !$("intro")) this.motion?.wipe($("label"));
+      this.drawPrint();
       $("check-status").textContent = `${checked.label.siteName}: ${VERDICTS[checked.label.verdict].title}.`;
       this.drawApproval();
       this.drawText();
@@ -241,6 +266,12 @@ class Page {
       }
       return result;
     }
+  }
+
+  /** The fingerprint under the stack of labels. */
+  drawPrint() {
+    const text = shortPrint(this.current.print);
+    if (this.motion) this.motion.print($("stack-print"), text); else $("stack-print").textContent = text;
   }
 
   /** The whole text with flagged lines marked. Built only while it is open. */
@@ -288,8 +319,12 @@ class Page {
     const entries = Object.entries(this.approvals.all());
     $("mine").hidden = $("mine-link").hidden = !entries.length;
     $("recheck").hidden = !entries.some(([url]) => /^https?:/.test(url));
-    $("mine-list").replaceChildren(...entries.map(([url, saved]) => {
+    // Changed entries come first, so they are not missed in a long list.
+    const bad = ([url]) => (/^Changed/.test(states[url] || "") ? 0 : 1);
+    entries.sort((a, b) => bad(a) - bad(b));
+    const rows = entries.map(([url, saved]) => {
       const item = document.createElement("li");
+      item.dataset.flipId = url;
       const linked = /^https?:/.test(url);
       const name = document.createElement(linked ? "button" : "b");
       name.textContent = saved.site;
@@ -303,7 +338,9 @@ class Page {
       remove.addEventListener("click", () => { this.approvals.forget(url); this.drawList(states); if (this.current?.label.url === url) this.drawApproval(); $("network-url").focus({ preventScroll: true }); });
       item.append(name, note, remove);
       return item;
-    }));
+    });
+    const draw = () => $("mine-list").replaceChildren(...rows);
+    if (this.motion && $("mine-list").children.length) this.motion.move(draw); else draw();
   }
 
   async recheck() {

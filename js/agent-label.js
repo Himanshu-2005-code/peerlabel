@@ -24,14 +24,14 @@ const CSS = `
 *{box-sizing:border-box}
 .label{background:#fff;border:2px solid #0e0e0e;box-shadow:4px 4px 0 var(--line,#0e0e0e);padding:16px;overflow-wrap:anywhere}
 .head{display:flex;gap:12px;align-items:flex-start;justify-content:space-between}
-h3{margin:0;font:850 2.25rem/.95 var(--head,inherit);font-stretch:82%;letter-spacing:-.035em;word-spacing:.09em}
+h3{margin:0;font:700 2.125rem/1 var(--head,inherit);letter-spacing:-.04em}
 .stamp{flex:none;border:3px solid;padding:3px 9px 2px;font:700 1.125rem/1.2 var(--mono,ui-monospace,monospace);rotate:-7deg;margin:4px 4px 0 0;transform-origin:100% 50%}
 .stamp.stop{color:#b3201a}.stamp.look{color:#7a4b00}.stamp.clear{color:#0b6b3a}
 .who{margin:10px 0 0;font-weight:700}
 .url{margin:2px 0 0;font:500 .8125rem/1.5 var(--mono,ui-monospace,monospace);color:#4a4842}
 .verdict{margin:12px 0 0;padding:12px;color:#fff;background:#0e0e0e;border-left:12px solid}
 .verdict.stop{border-color:#b3201a}.verdict.look{border-color:#e0a021}.verdict.clear{border-color:#2f9e63}
-.verdict b{display:block;font:800 1.375rem/1.15 var(--head,inherit);letter-spacing:-.02em}
+.verdict b{display:block;font:700 1.375rem/1.15 var(--head,inherit);letter-spacing:-.02em}
 .verdict span{font-size:.9375rem}
 .row{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding:7px 0;border-top:1.5px solid #0e0e0e}
 .thick{border-top:10px solid #0e0e0e;margin-top:14px}

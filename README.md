@@ -70,6 +70,15 @@ There is a 30-second limit, one more try, and on OpenRouter a backup model for t
 
 Bold editorial: ruled paper or ink, flat panels, one blue accent, and big numbers. The idea comes from the subject: a printed facts label and a rubber stamp. Red, amber and green are used only for the verdict, always with a word. Dark colours follow the device, with a switch.
 
+Movement and 3D sit on top of a page that is complete without them:
+
+- **GSAP** (`js/motion.js`): headings slide up line by line, section rules draw themselves, rows of the saved list move to their new places, and the fingerprint settles letter by letter. **Lenis** smooths the wheel.
+- **3D:** a stack of labels drawn as edges, one sheet for each version, opens as you scroll. It is made with React Three Fiber and drei. The file is 328 KB compressed, and loads only when it is nearly in view, on a wide screen with enough power. Everyone else sees the same stack as a plain drawing.
+- **The moving line** lists checks that PeerLabel really makes. It has a Pause button.
+- With "reduce motion" on, none of these files load.
+
+The libraries are bundled in `vendor/ui/`, so hosting still needs no build. After changing a file in `ui/`, run `npm install` and `npm run build:ui`.
+
 ## Friendly by design
 
 - Every flag says why it matters and what to do.
@@ -86,7 +95,7 @@ It is a static site with no build step.
 npm start               # opens a local server on port 8080
 npm install             # only needed for the browser tests
 npm test                # 55 tests: rules, tricks, networks, files, fingerprints
-npm run test:browser    # 23 checks in real Chrome, with accessibility and offline
+npm run test:browser    # 26 checks in real Chrome, with accessibility and offline
 ```
 
 `tests/rules.test.mjs` tries every wording and command rule both ways: text it must catch, and close, harmless text it must leave alone. GitHub runs both commands on every push.
@@ -120,7 +129,9 @@ On 27 December 2026 the label ran on 51 different real skill files that shipped 
 ## Credits
 
 - Browser runtime, bridge, `site.js` and assistant styles: based on the Agentic Web repository by Cognizant AI Lab, Apache 2.0. `runtime/` is an unchanged copy.
-- Archivo, Inter and IBM Plex Mono typefaces: SIL Open Font License, see the files in `fonts/`.
+- Space Grotesk, Inter and IBM Plex Mono typefaces: SIL Open Font License, see the files in `fonts/`.
+- Movement: [GSAP](https://gsap.com) 3.15 by GreenSock, with SplitText, ScrollTrigger, Flip, DrawSVG and ScrambleText. It is free to use under the [GSAP standard licence](https://gsap.com/standard-license), which is not an open-source licence. It covers only the GSAP parts of `vendor/ui/motion-libraries.js`.
+- [Lenis](https://github.com/darkroomengineering/lenis), [Three.js](https://threejs.org), [React](https://react.dev), [React Three Fiber](https://github.com/pmndrs/react-three-fiber) and [drei](https://github.com/pmndrs/drei): MIT. The licence of every bundled package is in `vendor/ui/LICENSES.txt`.
 - Built with the help of AI coding tools (Claude).
 
 Apache 2.0. See `LICENSE`.

@@ -9,13 +9,13 @@
 <link rel="manifest" href="app.webmanifest">
 <meta name="theme-color" content="#f6f3ec">
 <link rel="agent-manifest" href="agent-manifest.json">
-<link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styles.css">
 <script type="module" src="js/app.js"></script>
 <script type="module" src="site.js"></script>
 </head>
 <body>
-<div class="intro" id="intro" aria-hidden="true" hidden><b>PeerLabel</b><i class="v" style="--n:1"></i><i class="v" style="--n:2"></i><i class="v" style="--n:3"></i><i class="v" style="--n:4"></i><i class="v" style="--n:5"></i><i class="h" style="--n:1"></i><i class="h" style="--n:2"></i><i class="h" style="--n:3"></i></div>
+<div class="intro" id="intro" aria-hidden="true" hidden><b><span style="--i:0">P</span><span style="--i:1">e</span><span style="--i:2">e</span><span style="--i:3">r</span><span style="--i:4">L</span><span style="--i:5">a</span><span style="--i:6">b</span><span style="--i:7">e</span><span style="--i:8">l</span></b><i class="v" style="--n:1"></i><i class="v" style="--n:2"></i><i class="v" style="--n:3"></i><i class="v" style="--n:4"></i><i class="v" style="--n:5"></i><i class="h" style="--n:1"></i><i class="h" style="--n:2"></i><i class="h" style="--n:3"></i></div>
 <a class="skip" href="#check">Skip to the check</a>
 <header class="top">
   <a class="brand" href="./"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="3" d="M4 2h24v28H4z"/><path stroke="currentColor" stroke-width="4" d="M9 9h14"/><path stroke="currentColor" stroke-width="2" d="M9 15h14"/><path fill="#2f5bff" d="M9 20h14v6H9z"/></svg>PeerLabel</a>
@@ -87,6 +87,12 @@
     <agent-label id="label"></agent-label>
   </section>
 
+  <section class="ticker" id="ticker" aria-label="What it looks for">
+    <b>It looks for</b>
+    <div class="ticker-view"><ul><li>Asks for secrets</li><li>Hides something from you</li><li>Runs code straight from the internet</li><li>Tries to override other rules</li><li>Hides orders in a comment</li><li>Sends your details elsewhere</li><li>Reads your private keys or passwords</li><li>Skips asking you first</li><li>Steers the answer</li><li>Contains invisible characters</li><li>Turns off safety checks</li><li>Uses pressure</li></ul><ul aria-hidden="true"><li>Asks for secrets</li><li>Hides something from you</li><li>Runs code straight from the internet</li><li>Tries to override other rules</li><li>Hides orders in a comment</li><li>Sends your details elsewhere</li><li>Reads your private keys or passwords</li><li>Skips asking you first</li><li>Steers the answer</li><li>Contains invisible characters</li><li>Turns off safety checks</li><li>Uses pressure</li></ul></div>
+    <button type="button" id="ticker-pause" class="plain" aria-label="Pause the list of checks">Pause</button>
+  </section>
+
   <section class="stats" aria-label="Test results">
     <div><b><em data-count="14">14</em>/40</b><span>clever bad lines found by fixed rules alone. That is why AI reads too.</span></div>
     <div><b><em data-count="0">0</em>/40</b><span>harmless lines wrongly flagged in the same test.</span></div>
@@ -99,6 +105,10 @@
       <p>Before one site's agent contacts another, your browser shows a card like this one. Today it names the partner and nothing more. With one line of code, PeerLabel puts the facts inside.</p>
       <p>This card is an example. The partner is the made-up walking guide, after its update.</p>
       <button type="button" id="card-toggle" aria-pressed="false">Add PeerLabel to the card</button>
+      <div id="stack" class="stack" aria-hidden="true">
+        <svg viewBox="0 0 420 320" fill="none"><g transform="translate(0 0)"><path fill="var(--panel)" stroke="currentColor" stroke-width="2" d="M210 118 366 208 210 298 54 208z"/><path stroke="currentColor" stroke-width="12" d="m208 142 88 51"/><path stroke="currentColor" stroke-width="3" d="m180 158 112 65m-126-57 94 54m-108-46 112 65m-150-45 98 57"/><path stroke="currentColor" stroke-width="14" d="m118 194 112 65"/></g><g transform="translate(0 -34)"><path fill="var(--panel)" stroke="currentColor" stroke-width="2" d="M210 118 366 208 210 298 54 208z"/><path stroke="currentColor" stroke-width="12" d="m208 142 88 51"/><path stroke="currentColor" stroke-width="3" d="m180 158 112 65m-126-57 94 54m-108-46 112 65m-150-45 98 57"/><path stroke="currentColor" stroke-width="14" d="m118 194 112 65"/></g><g transform="translate(0 -68)"><path fill="var(--panel)" stroke="currentColor" stroke-width="2" d="M210 118 366 208 210 298 54 208z"/><path stroke="currentColor" stroke-width="12" d="m208 142 88 51"/><path stroke="currentColor" stroke-width="3" d="m180 158 112 65m-126-57 94 54m-108-46 112 65m-150-45 98 57"/><path stroke="currentColor" stroke-width="14" d="m118 194 112 65"/></g><g transform="translate(0 -102)"><path fill="var(--panel)" stroke="currentColor" stroke-width="2" d="M210 118 366 208 210 298 54 208z"/><path stroke="currentColor" stroke-width="12" d="m208 142 88 51"/><path stroke="currentColor" stroke-width="3" d="m180 158 112 65m-126-57 94 54m-108-46 112 65m-150-45 98 57"/><path stroke="#2f5bff" stroke-width="14" d="m118 194 112 65"/></g></svg>
+        <p>One sheet for each version. Fingerprint of the label above: <span id="stack-print"></span></p>
+      </div>
     </div>
     <div class="sample-card">
       <p class="sample-title">Contact <b>City Walks</b> on your behalf?</p>

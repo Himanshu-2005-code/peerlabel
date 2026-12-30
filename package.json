@@ -1,6 +1,6 @@
 {
   "name": "peerlabel",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "private": true,
   "type": "module",
   "license": "Apache-2.0",
@@ -8,7 +8,20 @@
   "scripts": {
     "start": "node tests/serve.mjs 8080",
     "test": "node --test \"tests/*.test.mjs\"",
-    "test:browser": "node tests/browser.mjs"
+    "test:browser": "node tests/browser.mjs",
+    "build:ui": "esbuild ui/motion-libraries.js ui/scene.jsx --bundle --minify --format=esm --target=es2022 --jsx=automatic --define:process.env.NODE_ENV='\"production\"' --legal-comments=linked --outdir=vendor/ui && node ui/licences.mjs"
   },
-  "devDependencies": { "axe-core": "^4.10.0", "puppeteer-core": "^24.0.0" }
+  "devDependencies": {
+    "@fontsource-variable/space-grotesk": "6.0.1",
+    "@react-three/drei": "10.7.9",
+    "@react-three/fiber": "9.8.2",
+    "axe-core": "^4.10.0",
+    "esbuild": "0.28.2",
+    "gsap": "3.15.1",
+    "lenis": "1.3.32",
+    "puppeteer-core": "^24.0.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "three": "0.188.0"
+  }
 }
